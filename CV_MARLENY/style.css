@@ -202,8 +202,25 @@ a { text-decoration: none; color: inherit; }
     .qr-widget { bottom: 20px; left: 20px; }
     .qr-popup { display: none; }
     .foto-contenedor {
-        width: 140px !important; /* Hacemos el círculo un poco más pequeño */
-        height: 140px !important;
-        padding: 3px !important; /* Reducimos el grosor del anillo de gradiente */
+        width: 150px !important;      /* Tamaño total del círculo */
+        height: 150px !important;
+        padding: 0 !important;        /* Eliminamos el padding que engordaba el borde */
+        border: 3px solid transparent; /* Borde transparente base */
+        background: linear-gradient(135deg, var(--acento-menta), var(--acento-lavanda)) border-box; /* El gradiente se aplica al borde */
+        -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+    }
+
+    /* Nos aseguramos de que la imagen llene todo el contenedor sin problemas */
+    .foto-real {
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        padding: 0;
+        margin: 0;
+        border: none;
     }
 }
