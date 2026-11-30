@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marleny Marín Hernández | Q.F.B.</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- WIDGET WHATSAPP Y QR -->
+    <div class="qr-widget">
+        <div class="qr-popup" id="qrPopup">
+            <h4>Escanea y Contáctame</h4>
+            <!-- Aquí se inyectará el QR -->
+            <canvas id="qrcode-canvas"></canvas>
+            <p>Descarga mi tarjeta de contacto y escríbeme directo.</p>
+        </div>
+        <button class="btn-whatsapp" id="btnWhatsapp" aria-label="Contactar por WhatsApp">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </button>
+    </div>
+
+    <div class="story-container">
+        
+        <header class="hero-section">
+            <div class="hero-content">
+                <div class="foto-contenedor glossy-card">
+                    <!-- <div class="foto-placeholder">MM</div> -->
+                    <img src="perfil_marleny.jpeg" alt="Marleny Marín Hernández" class="foto-real">
+                </div>
+                <h1 class="hero-nombre">Marleny Marín<br>Hernández</h1>
+                <p class="hero-titulo">Químico Fármaco Biólogo</p>
+                <p class="hero-subtitulo">Especialista en Laboratorio Clínico y Docencia</p>
+                
+                <div class="hero-badges">
+                    <span>Q.F.B. 10599625</span>
+                    <span>Téc. 7303334</span>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <p>Desliza para descubrir mi trayectoria</p>
+                <div class="mouse-icon"><div class="wheel"></div></div>
+            </div>
+        </header>
+
+        <section class="story-section perfil-section">
+            <div class="content-wrapper glossy-card tilt-card story-card">
+                <h2 class="section-title">Perfil Profesional</h2>
+                <p class="texto-grande">
+                    Profesional con <strong>14 años de trayectoria integral</strong> como Técnico Laboratorista Clínico, Químico Analista y Responsable Sanitario/Jefatura de Área, sumando <strong>4 años en Gestión de Calidad</strong> y <strong>4 años como Docente frente a grupo</strong> en los sectores público y privado.
+                </p>
+                <div class="objetivo-inner">
+                    <h3>Objetivo</h3>
+                    <p>Integrarme a una institución de salud o educativa del ámbito público o privado donde pueda aportar mi experiencia clínica, liderazgo técnico y vocación docente para fortalecer la calidad diagnóstica y la formación académica.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section skills-section">
+            <h2 class="section-title center-text">Competencias Clave</h2>
+            <div class="skills-grid">
+                <div class="skill-card glossy-card tilt-card">
+                    <div class="skill-icon">🔬</div>
+                    <h3>Laboratorio Clínico</h3>
+                    <div class="progress-ring" data-percent="95"><span>0%</span></div>
+                </div>
+                <div class="skill-card glossy-card tilt-card">
+                    <div class="skill-icon">📋</div>
+                    <h3>Gestión de Calidad</h3>
+                    <div class="progress-ring" data-percent="90"><span>0%</span></div>
+                </div>
+                <div class="skill-card glossy-card tilt-card">
+                    <div class="skill-icon">🎓</div>
+                    <h3>Docencia</h3>
+                    <div class="progress-ring" data-percent="90"><span>0%</span></div>
+                </div>
+                <div class="skill-card glossy-card tilt-card">
+                    <div class="skill-icon">🧬</div>
+                    <h3>Biología Molecular</h3>
+                    <div class="progress-ring" data-percent="85"><span>0%</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section timeline-section">
+            <h2 class="section-title center-text">Trayectoria Profesional</h2>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Sept 2026 – Dic 2026</span>
+                        <h3>Docente frente a grupo — Ciencias Experimentales</h3>
+                        <p class="institucion">CBTis No. 163</p>
+                        <p>Impartición de la asignatura de Ciencias Experimentales a nivel bachillerato tecnológico, fomentando el método científico, prácticas experimentales y aprendizaje aplicado.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Mayo 2024 – Actualidad</span>
+                        <h3>Responsable Sanitario y Jefatura de Laboratorio Clínico y Biología Molecular</h3>
+                        <p class="institucion">Laboratorio Diagnóstico Molecular</p>
+                        <p>Dirección técnica y sanitaria, supervisión de procesos analíticos moleculares y clínicos, validación de resultados y aseguramiento de estándares de calidad.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Feb 2024 – Jul 2024</span>
+                        <h3>Docente frente a grupo</h3>
+                        <p class="institucion">CETis No. 70</p>
+                        <p>Impartición de las asignaturas: Toma de Muestras, Inmunología Básica y Reacciones Químicas.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Ene 2022 – Ene 2024</span>
+                        <h3>Químico Analista — Área de Bacteriología</h3>
+                        <p class="institucion">Laboratorio de Análisis Clínico Manzur</p>
+                        <p>Procesamiento microbiológico, aislamiento bacteriano, antibiogramas y control de calidad interno.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Ago 2021 – Dic 2021</span>
+                        <h3>Químico Responsable de Área Técnica</h3>
+                        <p class="institucion">Laboratorios CIOLAB</p>
+                        <p>Responsable de las áreas de Química Clínica, Coagulación e Inmunología Básica.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Feb 2020 – Jul 2024</span>
+                        <h3>Docente frente a grupo</h3>
+                        <p class="institucion">CBTis No. 32 "Ricardo Flores Magón"</p>
+                        <p>Impartición de las asignaturas: Toma de Muestras, Serie Roja y Química Clínica.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Jul 2020 – Dic 2020</span>
+                        <h3>Químico Analista — Área de Epidemiología Clínica</h3>
+                        <p class="institucion">Laboratorio de Salud Pública</p>
+                        <p>Análisis diagnóstico especializado y vigilancia epidemiológica en el sector salud público.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Ago 2018 – Jun 2020</span>
+                        <h3>Responsable de Área Técnica y Control de Calidad</h3>
+                        <p class="institucion">Unidad Diagnóstica Nápoles</p>
+                        <p>Supervisión técnica de Química Clínica, Coagulación e Inmunología Básica; gestión en el Departamento de Control de Calidad e instructor interno de toma de muestras.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Dic 2015 – Jul 2018</span>
+                        <h3>Responsable de Laboratorio Clínico</h3>
+                        <p class="institucion">Laboratorio ADN y Análisis Clínico (Hospital Privado Santa Fe)</p>
+                        <p>Coordinación integral de operaciones de laboratorio hospitalario, recepción de pacientes, validación y control analítico.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glossy-card tilt-card">
+                        <span class="fecha">Ago 2014 – Nov 2015</span>
+                        <h3>Técnico Analista — Área de Banco de Sangre</h3>
+                        <p class="institucion">Hospital Ángeles Villahermosa</p>
+                        <p>Procesamiento inmunohematológico, pruebas cruzadas, fraccionamiento y control de calidad en banco de sangre.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section formacion-section">
+            <h2 class="section-title center-text">Formación Académica</h2>
+            <div class="grid-formacion">
+                <div class="card-formacion glossy-card tilt-card">
+                    <span class="periodo">Jul 2025 – Jul 2028</span>
+                    <h3>Certificación en Toma de Muestra</h3>
+                    <p>Colegio de Profesionales de Medicina de Laboratorio, Región Veracruz A.C.</p>
+                </div>
+                <div class="card-formacion glossy-card tilt-card">
+                    <span class="periodo">Ago 2023 – Abr 2024</span>
+                    <h3>Diplomado Internacional en Microbiología Clínica</h3>
+                    <p>Actualización Académica</p>
+                </div>
+                <div class="card-formacion glossy-card tilt-card">
+                    <span class="periodo">Sep 2020 – Ene 2021</span>
+                    <h3>Diplomado en Bioseguridad en el Laboratorio Clínico</h3>
+                    <p>EP México</p>
+                </div>
+                <div class="card-formacion glossy-card tilt-card">
+                    <span class="periodo">Ene 2017 – Dic 2019</span>
+                    <h3>Maestría en Administración en Instituciones de Salud (Trunca)</h3>
+                    <p>IEU Puebla</p>
+                </div>
+                <div class="card-formacion glossy-card tilt-card">
+                    <span class="periodo">Ene 2017 – Ago 2018</span>
+                    <h3>Diplomado en Competencias Tecnológicas en Instituciones de Salud</h3>
+                    <p>IEU Online</p>
+                </div>
+                <div class="card-formacion glossy-card tilt-card destacada">
+                    <span class="periodo">Céd. 10599625</span>
+                    <h3>Licenciatura en Químico Farmacéutico Biólogo</h3>
+                    <p>Universidad Popular de la Chontalpa</p>
+                </div>
+                <div class="card-formacion glossy-card tilt-card destacada">
+                    <span class="periodo">Céd. 7303334</span>
+                    <h3>Técnico Laboratorista Clínico</h3>
+                    <p>CETis No. 70</p>
+                </div>
+            </div>
+
+            <h3 class="subtitulo center-text">Actualización y Capacitaciones</h3>
+            <div class="capacitaciones-container glossy-card tilt-card">
+                <ul class="lista-capacitaciones">
+                    <li>Sistema de Gestión de la Calidad ISO 9001:2015 — Interamerican Standard System Organization S.C. (Sep 2020).</li>
+                    <li>Implementación y Documentación de Protocolo de Seguridad Sanitaria frente al COVID-19 (Sep 2020).</li>
+                    <li>Transporte, Conservación y Tratamiento de Muestras / Cálculo de Valores de Referencia (Sep – Oct 2020).</li>
+                    <li>Certificado en Ruta TIC y Ruta de Innovación: Nivel Medio (Ene – Jun 2020).</li>
+                    <li>Instructor en Toma de Muestra, Viabilidad del Transporte y Envío de Muestra — Unidad de Diagnóstico Nápoles (Sep 2019).</li>
+                    <li>Certificación en Toma de Muestra Sanguínea, Tamiz Neonatal y de Orina (NCCLS y CLSI) (Jun 2018).</li>
+                    <li>Evaluación del Examen General de Orina y Sedimento Urinario (Oct 2017).</li>
+                    <li>Operación y Mantenimiento de Equipos Clínicos (Swelab Alfa, Diana, DG-Gel, C4000 Abbott).</li>
+                    <li>Gestión de Calidad, Manejo de R.P.B.I. y Protección Civil (2013–2014).</li>
+                    <li>Participación en Congresos: CONAQUIC y Expoquim Tabasco (2010).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="story-section referencias-section">
+            <h2 class="section-title center-text">Referencias Profesionales</h2>
+            <div class="grid-referencias">
+                <div class="card-referencia glossy-card tilt-card">
+                    <h3>Q.F.B. Marcos Antonio Carrera Díaz</h3>
+                    <p>Laboratorio de Salud Pública</p>
+                    <a href="tel:9931345644" class="btn-ref">📞 993 134 5644</a>
+                </div>
+                <div class="card-referencia glossy-card tilt-card">
+                    <h3>Dr. Santana Alonso Priego</h3>
+                    <p>Director del Hospital Privado Santa Fe</p>
+                    <a href="tel:9931600900" class="btn-ref">📞 993 160 0900</a>
+                </div>
+                <div class="card-referencia glossy-card tilt-card">
+                    <h3>Lic. Margarita Pichardo Hernández</h3>
+                    <p>Subdirector — CBTis No. 163</p>
+                    <a href="tel:9933185170" class="btn-ref">📞 993 318 5170</a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 Marleny Marín Hernández — Q.F.B.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts con la nueva librería QRIOUS para el QR -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+</html>
