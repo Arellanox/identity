@@ -268,6 +268,24 @@ if (!reduce && phImgs.length) {
   upd();
 }
 
+/* ==== Entrada individual de cada tarjeta ==== */
+const cardIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es => {
+  let k = 0;
+  es.filter(e => e.isIntersecting)
+    .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left))
+    .forEach(e => {
+      e.target.style.transitionDelay = Math.min(k++, 5) * 90 + "ms";   // las que aparecen juntas salen en cascada
+      e.target.classList.add("in");
+      cardIO.unobserve(e.target);
+    });
+}, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" }) : null;
+function watchCards(root) {
+  root.querySelectorAll(".card, .steps li").forEach(el => {
+    if (cardIO && !reduce) cardIO.observe(el); else el.classList.add("in");
+  });
+}
+watchCards(document);
+
 /* ==== Fechas especiales (se leen de fechas.json) ==== */
 const ACENTOS = ["#E39A3B", "#E0708F", "#59B4C0", "#F0612F", "#F6C453", "#C58BFF"];
 function proximaOcurrencia(f, hoy) {
@@ -303,6 +321,7 @@ function pintarFechas(data) {
       `<div>${num}</div><h3>${f.nombre}</h3><p>${cuando}${f.nota ? " · " + f.nota : ""}</p></article>`;
   }).join("");
   secFechas.hidden = false;
+  watchCards(secFechas);
   if (!reduce && "IntersectionObserver" in window) {
     const els = secFechas.querySelectorAll("[data-count]");
     els.forEach(el => { el.textContent = "0"; });
