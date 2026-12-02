@@ -37,7 +37,7 @@
   </button>
 
   <footer>
-    <a class="cta" data-wa href="#">Agendar por WhatsApp</a>
+    <a class="cta" data-wa href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span class="t-full">Agendar por WhatsApp</span><span class="t-short">Agendar</span></a>
     <button class="cta ghost" data-save type="button">Guardar contacto</button>
     <a class="more" href="#escucha">Escúchame · Ocasiones · Cómo contratar ↓</a>
   </footer>
@@ -107,6 +107,14 @@
       </div>
     </section>
 
+    <section class="rv dates" id="fechas" hidden>
+      <p class="eyebrow">Fechas especiales</p>
+      <h2>Aparta con tiempo</h2>
+      <p class="lead" id="fechas-leyenda"></p>
+      <div class="grid" id="fechas-grid"></div>
+      <p class="dates-close" id="fechas-cierre"></p>
+    </section>
+
     <section class="rv price">
       <p class="eyebrow">Tarifa</p>
       <h2>Sin sorpresas</h2>
@@ -146,6 +154,7 @@
       <div class="acts">
         <a class="cta" data-wa href="#">Agendar por WhatsApp</a>
         <button class="cta ghost" data-save type="button">Guardar contacto</button>
+        <button class="cta ghost" data-share type="button">Compartir mi tarjeta</button>
       </div>
       <p class="copy">© Josue Delaire</p>
     </section>
@@ -153,6 +162,7 @@
   </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="grain"></div>
 <script src="script.js"></script>
 </body>

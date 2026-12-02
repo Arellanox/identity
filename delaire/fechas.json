@@ -1,0 +1,63 @@
+{
+  "_ayuda": "Cada fecha se repite cada año y el contador se calcula solo. FECHA FIJA: usa mes y dia. FECHA MOVIBLE (ej. 3er domingo de junio): usa mes, semana (1 a 5) y diaSemana (0=domingo, 1=lunes ... 6=sábado). Para agregar una, copia un bloque completo, cambia los datos y cuida las comas entre bloques. 'maximo' es cuántas fechas se muestran (las más próximas). 'nota' es opcional.",
+  "leyenda": "Son las fechas con más pedidos de música en vivo; conviene apartar con tiempo.",
+  "cierre": "",
+  "maximo": 6,
+  "fechas": [
+    {
+      "nombre": "Día del Amor y la Amistad",
+      "mes": 2,
+      "dia": 14,
+      "nota": "Serenatas y cenas románticas"
+    },
+    {
+      "nombre": "Día de las Madres",
+      "mes": 5,
+      "dia": 10,
+      "nota": "Serenatas y comidas familiares"
+    },
+    {
+      "nombre": "Día del Maestro",
+      "mes": 5,
+      "dia": 15,
+      "nota": "Festejos y convivios"
+    },
+    {
+      "nombre": "Día del Padre",
+      "mes": 6,
+      "semana": 3,
+      "diaSemana": 0,
+      "nota": "Comidas y reuniones familiares"
+    },
+    {
+      "nombre": "Fiestas patrias",
+      "mes": 9,
+      "dia": 15,
+      "nota": "Noche mexicana y fiestas"
+    },
+    {
+      "nombre": "Día de la Virgen de Guadalupe",
+      "mes": 12,
+      "dia": 12,
+      "nota": "Mañanitas y festejos"
+    },
+    {
+      "nombre": "Posadas",
+      "mes": 12,
+      "dia": 16,
+      "nota": "Convivios de fin de año"
+    },
+    {
+      "nombre": "Nochebuena",
+      "mes": 12,
+      "dia": 24,
+      "nota": "Cenas y reuniones familiares"
+    },
+    {
+      "nombre": "Fin de año",
+      "mes": 12,
+      "dia": 31,
+      "nota": "Fiestas para despedir el año"
+    }
+  ]
+}

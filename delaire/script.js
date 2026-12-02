@@ -142,6 +142,13 @@ hero.addEventListener("pointerup", e => {
   if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
 });
 
+/* El texto de abajo siempre queda por encima del pie, sin importar su altura */
+const footEl = document.querySelector("footer");
+const fitFoot = () => document.documentElement.style.setProperty("--foot", footEl.offsetHeight + "px");
+fitFoot();
+addEventListener("resize", fitFoot);
+if (document.fonts) document.fonts.ready.then(fitFoot);
+
 /* ==== Contacto ==== */
 document.querySelectorAll("[data-wa]").forEach(a => {
   a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`;
@@ -260,6 +267,77 @@ if (!reduce && phImgs.length) {
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 }
+
+/* ==== Fechas especiales (se leen de fechas.json) ==== */
+const ACENTOS = ["#E39A3B", "#E0708F", "#59B4C0", "#F0612F", "#F6C453", "#C58BFF"];
+function proximaOcurrencia(f, hoy) {
+  const fechaEn = y => {
+    if (f.dia) return new Date(y, f.mes - 1, f.dia);
+    const primero = new Date(y, f.mes - 1, 1);
+    const desfase = (f.diaSemana - primero.getDay() + 7) % 7;
+    return new Date(y, f.mes - 1, 1 + desfase + (f.semana - 1) * 7);
+  };
+  let d = fechaEn(hoy.getFullYear());
+  if (d < hoy) d = fechaEn(hoy.getFullYear() + 1);
+  return d;
+}
+function proximasFechas(data, ahora) {
+  const hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+  return data.fechas
+    .map(f => { const d = proximaOcurrencia(f, hoy); return { ...f, fecha: d, dias: Math.round((d - hoy) / 864e5) }; })
+    .sort((a, b) => a.dias - b.dias)
+    .slice(0, data.maximo || 6);
+}
+const secFechas = document.getElementById("fechas");
+function pintarFechas(data) {
+  const lista = proximasFechas(data, new Date());
+  document.getElementById("fechas-leyenda").textContent = data.leyenda || "";
+  document.getElementById("fechas-cierre").textContent = data.cierre || "";
+  document.getElementById("fechas-grid").innerHTML = lista.map((f, i) => {
+    const cuando = f.fecha.toLocaleDateString("es-MX", { day: "numeric", month: "long" });
+    const num = f.dias === 0
+      ? '<span class="n">¡Hoy!</span>'
+      : `<span class="n" data-count="${f.dias}" data-dur="${Math.min(2000, 700 + f.dias * 4)}">${f.dias}</span><span class="u">${f.dias === 1 ? "día" : "días"}</span>`;
+    return `<article class="card date-card${i === 0 ? " next" : ""}" style="--a:${ACENTOS[i % ACENTOS.length]};--i:${i}">` +
+      (i === 0 ? '<span class="badge">Próxima</span>' : "") +
+      `<div>${num}</div><h3>${f.nombre}</h3><p>${cuando}${f.nota ? " · " + f.nota : ""}</p></article>`;
+  }).join("");
+  secFechas.hidden = false;
+  if (!reduce && "IntersectionObserver" in window) {
+    const els = secFechas.querySelectorAll("[data-count]");
+    els.forEach(el => { el.textContent = "0"; });
+    const io2 = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { countUp(e.target); io2.unobserve(e.target); }
+    }), { threshold: 0.6 });
+    els.forEach(el => io2.observe(el));
+  }
+}
+fetch("fechas.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(pintarFechas).catch(err => {
+  console.warn("No se pudo leer fechas.json:", err);
+  if (typeof location !== "undefined" && location.protocol === "file:") {
+    document.getElementById("fechas-grid").innerHTML = '<p class="dates-error">Para ver las fechas, abre la tarjeta desde GitHub Pages o con un servidor local: el navegador no deja leer fechas.json al abrir el archivo directo.</p>';
+    secFechas.hidden = false;
+  }
+});
+
+/* ==== Botón de compartir ==== */
+const toast = document.getElementById("toast");
+let toastTimer;
+function avisar(msg) {
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+async function compartir() {
+  const url = location.origin + location.pathname;
+  const datos = { title: `${NOMBRE} — ${TITULO}`, text: `Mira la tarjeta de ${NOMBRE}: ${TITULO}.`, url };
+  if (navigator.share) {
+    try { await navigator.share(datos); } catch (e) { /* la persona cerró el menú */ }
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); avisar("Enlace copiado"); }
+  catch (e) { window.prompt("Copia el enlace de la tarjeta:", url); }
+}
+document.querySelectorAll("[data-share]").forEach(b => { b.onclick = compartir; });
 
 paint(0);
 restart();

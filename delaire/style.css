@@ -43,7 +43,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-sm
 @keyframes pulse{0%{opacity:.5;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.tag{position:absolute;z-index:3;left:0;right:0;bottom:calc(124px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:34rem;
+.tag{position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--foot,100px) + 22px);margin:0 auto;max-width:34rem;
   padding:0 28px;text-align:center;font-size:clamp(15px,2.2vw,19px);font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.22)}
 .tag b{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.8;margin-bottom:8px;font-weight:700}
 
@@ -155,3 +155,34 @@ footer{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;gap:10px
 .js .rv .ph img{scale:1.35;transition:scale 1.8s cubic-bezier(.16,1,.3,1) .15s}
 .js .rv.in .ph img{scale:1.14}
 @media (prefers-reduced-motion:reduce){.js .rv .ph{clip-path:none;transition:none}.js .rv .ph img{scale:1.1;transition:none}.chip::before{animation:none}}
+
+/* ---------- Portada: botones siempre en una sola fila en celular ---------- */
+footer .cta svg{width:15px;height:15px;vertical-align:-2px;margin-right:8px}
+.t-short{display:none}
+@media (max-width:480px){
+  footer{flex-wrap:wrap;gap:8px;padding-left:14px;padding-right:14px}
+  footer .cta{flex:1 1 0;min-width:0;white-space:nowrap;text-align:center;padding:14px 8px;font-size:11px;letter-spacing:.08em}
+  footer .cta svg{margin-right:6px}
+  .t-full{display:none}.t-short{display:inline}
+}
+/* Pantallas bajitas: el disco se achica un poco para no chocar con el texto */
+@media (max-height:720px){
+  :root{--d:min(42vw,28vh,300px)}
+  .disc,.ring{top:57%}
+}
+
+/* ---------- Fechas especiales ---------- */
+.lead{margin:-8px 0 24px;max-width:36rem;font-size:16px;line-height:1.6;color:rgba(244,237,228,.75)}
+#fechas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.date-card{position:relative}
+.date-card .n{font:400 clamp(46px,11vw,62px)/1 Anton,Impact,sans-serif;color:var(--a);font-variant-numeric:tabular-nums}
+.date-card .u{margin-left:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.date-card h3{margin:12px 0 4px}
+.date-card.next{box-shadow:0 0 0 1px var(--a),0 14px 40px -14px var(--a)}
+.badge{position:absolute;top:14px;right:14px;padding:6px 9px;border-radius:999px;background:var(--a);color:#1a1613;font:700 10px/1 "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.dates-close{margin:24px 0 0;font-size:16px;font-weight:700;color:#F6C453}
+.dates-error{margin:0;font-size:14px;color:rgba(244,237,228,.6)}
+
+/* ---------- Aviso al compartir ---------- */
+.toast{position:fixed;z-index:20;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);padding:12px 18px;border-radius:999px;background:#F6C453;color:#3A2400;font:700 13px/1 "DM Sans",sans-serif;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
