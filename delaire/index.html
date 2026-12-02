@@ -1,1 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Josue Delaire — Trovador, baladista y música de tríos</title>
+<meta name="description" content="Josue Delaire: trovador, baladista y música de tríos en Villahermosa y alrededores. Agenda tu serenata o evento por WhatsApp.">
+<meta name="theme-color" content="#B5651D">
+<!-- Cambia TUUSUARIO y TU-REPO por tu usuario y repositorio de GitHub Pages (WhatsApp necesita la dirección completa) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Josue Delaire — Trovador, baladista y música de tríos">
+<meta property="og:description" content="Serenatas, eventos y fiestas en Villahermosa y alrededores. Agenda por WhatsApp.">
+<meta property="og:image" content="https://TUUSUARIO.github.io/TU-REPO/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<!-- ============ PORTADA (slider) ============ -->
+<div class="hero" id="hero">
+  <header>
+    <strong>Josue Delaire</strong>
+    <span id="count">01 / 06</span>
+  </header>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <main id="deck" aria-live="polite"></main>
+
+  <button class="arrow left" id="prev" aria-label="Anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <button class="arrow right" id="next" aria-label="Siguiente">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+
+  <footer>
+    <a class="cta" data-wa href="#">Agendar por WhatsApp</a>
+    <button class="cta ghost" data-save type="button">Guardar contacto</button>
+    <a class="more" href="#escucha">Escúchame · Ocasiones · Cómo contratar ↓</a>
+  </footer>
+</div>
+
+<!-- ============ INFORMACIÓN PARA CONTRATAR ============ -->
+<div class="info" id="info">
+  <div class="wrap">
+
+    <section id="escucha" class="rv">
+      <p class="eyebrow">Escucha</p>
+      <h2>Así suena</h2>
+      <div class="player" id="player">
+        <button class="play" id="play" type="button" aria-label="Reproducir"></button>
+        <div class="pl-body">
+          <strong>Casi perfecto</strong>
+          <span class="pl-sub">Josue Delaire</span>
+          <div class="bars" aria-hidden="true"></div>
+          <div class="pl-row">
+            <span id="cur">0:00</span>
+            <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Posición de la canción">
+            <span id="dur">--:--</span>
+          </div>
+        </div>
+        <audio id="au" preload="metadata" src="audio/casi-perfecto.mp3"></audio>
+      </div>
+    </section>
+
+    <section class="rv about" id="quien-soy">
+      <p class="eyebrow">Quién soy</p>
+      <h2>Josue Delaire</h2>
+      <div class="about-grid">
+        <figure class="ph ph-main">
+          <img src="img/josue-hija.jpg" width="880" height="1100" loading="lazy" alt="Josue Delaire tocando la guitarra en vivo, con su hija pequeña sentada a sus pies">
+          <span class="chip">En vivo</span>
+        </figure>
+        <div class="about-text">
+          <p>Trovador, baladista y música de tríos. Toco en vivo en Villahermosa y alrededores: serenatas, eventos y fiestas, con el repertorio que tú elijas.</p>
+          <!-- Agrega aquí una o dos líneas tuyas: desde cuándo tocas, qué te gusta cantar... -->
+          <figure class="ph ph-wide">
+            <img src="img/josue-escenario.jpg" width="1275" height="900" loading="lazy" alt="Josue Delaire cantando con su guitarra en un escenario iluminado de verde">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="rv">
+      <p class="eyebrow">Para tu momento</p>
+      <h2>Ocasiones</h2>
+      <div class="grid">
+        <article class="card" style="--a:#E39A3B"><h3>Serenatas</h3><p>Trova y balada, directo a la persona que quieres sorprender.</p></article>
+        <article class="card" style="--a:#E0708F"><h3>Cumpleaños y aniversarios</h3><p>Un momento íntimo con las canciones que más le gustan.</p></article>
+        <article class="card" style="--a:#59B4C0"><h3>Bodas y ceremonias</h3><p>Boleros y armonías para el momento exacto.</p></article>
+        <article class="card" style="--a:#F0612F"><h3>Restaurantes y reuniones</h3><p>Música en vivo para que la cena tenga ambiente.</p></article>
+        <article class="card" style="--a:#F6C453"><h3>Fiestas</h3><p>Cumbias y salsa para que se llene la pista. ¡Y mucho más!</p></article>
+        <article class="card" style="--a:#C58BFF"><h3>¿Otra ocasión?</h3><p>Cuéntame qué celebras y armamos el repertorio juntos.</p></article>
+      </div>
+    </section>
+
+    <section class="rv fmt">
+      <p class="eyebrow">Tú eliges</p>
+      <h2>Formatos</h2>
+      <div class="grid">
+        <article class="card" style="--a:#E39A3B"><b data-count="1" data-dur="900">1</b><h3>Solista</h3><p>Íntimo y directo. Ideal para serenatas y espacios pequeños.</p></article>
+        <article class="card" style="--a:#E0708F"><b data-count="2" data-dur="1100">2</b><h3>Dúo</h3><p>Más cuerpo y armonía para cenas y celebraciones.</p></article>
+        <article class="card" style="--a:#59B4C0"><b data-count="3" data-dur="1300">3</b><h3>Trío</h3><p>Voces y armonías al estilo de los tríos de siempre.</p></article>
+      </div>
+    </section>
+
+    <section class="rv price">
+      <p class="eyebrow">Tarifa</p>
+      <h2>Sin sorpresas</h2>
+      <div class="price-card">
+        <div class="amount"><small>desde</small><b><span data-count="1000" data-prefix="$" data-dur="1800">$1,000</span></b><span>MXN por hora · mínimo 1 hora</span></div>
+        <ul>
+          <li><strong><span data-count="500" data-prefix="$" data-dur="1400">$500</span> de anticipo</strong><span>para apartar tu fecha</span></li>
+          <li><strong>El resto</strong><span>se liquida el día del evento</span></li>
+        </ul>
+      </div>
+      <p class="policy">El anticipo de $500 aparta tu fecha. Si necesitas cambiarla avisando con 48 horas de anticipación, lo pasamos a otra fecha disponible (una sola vez). Si cancelas con menos tiempo, el anticipo no es reembolsable. Si yo no puedo cumplir, te devuelvo tu anticipo completo.</p>
+    </section>
+
+    <section class="rv">
+      <p class="eyebrow">Es fácil</p>
+      <h2>Cómo contratar</h2>
+      <ol class="steps">
+        <li>Escríbeme por WhatsApp con la fecha, el lugar y la ocasión.</li>
+        <li>Elegimos el formato (solista, dúo o trío) y te doy la cotización.</li>
+        <li>Apartas tu fecha con un anticipo de $500 y el resto lo liquidas el día del evento.</li>
+      </ol>
+      <span class="zone">Villahermosa y alrededores</span>
+    </section>
+
+    <!-- ============ OPINIONES (activar cuando tengas testimonios reales) ============
+    <section class="rv">
+      <p class="eyebrow">Lo que dicen</p>
+      <h2>Opiniones</h2>
+      <div class="grid">
+        <article class="card" style="--a:#F6C453"><p>“Texto real del cliente.”</p><h3>Nombre del cliente</h3></article>
+      </div>
+    </section>
+    ============================================================================= -->
+
+    <section class="rv final">
+      <h2>¿Agendamos tu fecha?</h2>
+      <div class="acts">
+        <a class="cta" data-wa href="#">Agendar por WhatsApp</a>
+        <button class="cta ghost" data-save type="button">Guardar contacto</button>
+      </div>
+      <p class="copy">© Josue Delaire</p>
+    </section>
+
+  </div>
+</div>
+
+<div class="grain"></div>
+<script src="script.js"></script>
+</body>
+</html>

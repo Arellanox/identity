@@ -1,0 +1,266 @@
+/* ==== Datos de contacto ==== */
+const NOMBRE = "Josue Delaire";
+const TITULO = "Trovador, baladista y música de tríos";
+const TELEFONO = "+529932243652";            // formato internacional (México +52)
+const WHATSAPP = "529932243652";               // sin + ni espacios
+const MENSAJE = "Hola Josue, quiero agendar tu música para un evento.";
+
+/* ==== Los slides: color, palabra y paleta del shader ==== */
+const S = [
+  { w:"Trovador", e:"Trovador",        t:"Trova y serenata con guitarra, a media voz.",
+    c:"#B5651D", k:"#fff",    p:["#B5651D","#D98A2F","#6B3410","#C97A28"] },
+  { w:"Balada",   e:"Baladista",       t:"Las románticas de siempre, cantadas al oído.",
+    c:"#C2557A", k:"#fff",    p:["#C2557A","#E0708F","#7A2447","#D9668A"] },
+  { w:"Tríos",    e:"Música de tríos", t:"Boleros y armonías para el momento exacto.",
+    c:"#2B6A78", k:"#fff",    p:["#2B6A78","#3F8E9C","#123A47","#2F7A86"] },
+  { w:"Cumbia",   e:"Fiestas",         t:"Cumbias para que se llene la pista.",
+    c:"#F6C453", k:"#3A2400", p:["#F6C453","#FF9A2E","#FFD97A","#F2A93A"] },
+  { w:"Salsa",    e:"Fiestas",         t:"Salsa y sabor para que nadie se quede sentado.",
+    c:"#D6402F", k:"#fff",    p:["#D6402F","#F0612F","#8A1710","#E5502F"] },
+  { w:"¡Y mucho<br>más!", two:true, e:"Y lo que pida tu evento", t:"Cuéntame qué celebras y armamos el repertorio juntos.",
+    c:"#6D28D9", k:"#fff",    p:["#6D28D9","#C026D3","#2E1065","#8B3FE0"] }
+];
+
+const deck = document.getElementById("deck");
+const dots = document.getElementById("dots");
+const count = document.getElementById("count");
+const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const EASE = "cubic-bezier(.77,0,.18,1)";
+let cur = 0, busy = false, timer, heroVisible = true;
+
+/* ==== Split de texto ==== */
+const splitChars = html => html.split("<br>").map(l =>
+  `<span class="ln">${[...l].map(c => c === " " ? " " : `<span class="ch">${c}</span>`).join("")}</span>`).join("");
+const splitWords = t => t.split(" ").map(w => `<span class="wd"><span class="ch">${w}</span></span>`).join(" ");
+
+/* ==== Construcción del DOM ==== */
+S.forEach((s, n) => {
+  const d = document.createElement("section");
+  d.className = "slide" + (n ? "" : " on");
+  d.style.cssText = `--c:${s.c};--k:${s.k}`;
+  d.innerHTML =
+    `<div class="stage"><div class="shader"></div>` +
+    `<div class="word${s.two ? " two" : ""}">${splitChars(s.w)}</div>` +
+    `<div class="ring"></div><div class="ring"></div><div class="ring"></div>` +
+    `<div class="disc"><i>JD</i></div>` +
+    `<p class="tag"><b>${splitWords(s.e)}</b><span class="tx">${splitWords(s.t)}</span></p></div>`;
+  deck.appendChild(d);
+  const b = document.createElement("b");
+  if (!n) b.className = "on";
+  dots.appendChild(b);
+});
+if (reduce) document.documentElement.classList.add("rm");
+
+/* Entrada: las letras suben una por una. Salida: suben y desaparecen. */
+const IN_EASE = "cubic-bezier(.16,1,.3,1)";
+function textIn(slide, delay) {
+  slide.querySelectorAll(".word .ch").forEach((c, i) => c.animate(
+    [{ transform: "translateY(118%) rotate(7deg)" }, { transform: "translateY(0) rotate(0)" }],
+    { duration: 850, delay: delay + i * 55, easing: IN_EASE, fill: "forwards" }));
+  slide.querySelectorAll(".tag .ch").forEach((c, i) => c.animate(
+    [{ transform: "translateY(118%)" }, { transform: "translateY(0)" }],
+    { duration: 700, delay: delay + 350 + i * 45, easing: IN_EASE, fill: "forwards" }));
+}
+function textOut(slide) {
+  slide.querySelectorAll(".ch").forEach((c, i) => c.animate(
+    [{ transform: "translateY(0)" }, { transform: "translateY(-118%) rotate(-7deg)" }],
+    { duration: 420, delay: i * 18, easing: "cubic-bezier(.7,0,.84,0)", fill: "forwards" }));
+}
+function resetText(slide) {
+  slide.querySelectorAll(".ch").forEach(c => c.getAnimations().forEach(a => a.cancel()));
+}
+
+/* ==== Shaders (paper-design/shaders). Si falla, quedan los colores sólidos ==== */
+const mounts = [];
+(async () => {
+  try {
+    const P = await import("https://esm.sh/@paper-design/shaders@0.0.83");
+    const canvasOk = !!document.createElement("canvas").getContext("webgl2");
+    if (!canvasOk) return;
+    S.forEach((s, n) => {
+      const host = deck.children[n].querySelector(".shader");
+      const uniforms = {
+        u_colors: s.p.map(P.getShaderColorFromString),
+        u_colorsCount: s.p.length,
+        u_distortion: 0.85, u_swirl: 0.25, u_grainMixer: 0.15, u_grainOverlay: 0.1,
+        u_fit: 2, u_scale: 1.2, u_rotation: 0, u_offsetX: 0, u_offsetY: 0,
+        u_originX: 0.5, u_originY: 0.5, u_worldWidth: 0, u_worldHeight: 0
+      };
+      mounts[n] = new P.ShaderMount(host, P.meshGradientFragmentShader, uniforms, undefined, n === 0 && !reduce ? 0.5 : 0);
+    });
+  } catch (err) { console.warn("Shaders no disponibles, uso colores sólidos.", err); }
+})();
+
+/* ==== Navegación ==== */
+function paint(n) {
+  const s = S[n], r = document.documentElement.style;
+  r.setProperty("--bg", s.c);
+  r.setProperty("--ink", s.k);
+  document.querySelector('meta[name="theme-color"]').content = s.c;
+  count.textContent = `0${n + 1} / 0${S.length}`;
+  [...dots.children].forEach((b, i) => (b.className = i === n ? "on" : ""));
+}
+
+function go(n, dir) {
+  n = (n + S.length) % S.length;
+  if (busy || n === cur) return;
+  busy = true;
+  const A = deck.children[cur], B = deck.children[n], dur = reduce ? 0 : 900;
+  A.className = "slide prev";
+  B.className = "slide on";
+  paint(n);
+  if (mounts[n] && !reduce) mounts[n].setSpeed(0.5);
+  if (!dur) resetText(A);
+  if (dur) {
+    B.animate([{ clipPath: dir > 0 ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: dur, easing: EASE });
+    textOut(A);
+    textIn(B, 420);
+  }
+  setTimeout(() => {
+    A.className = "slide";
+    A.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    if (mounts[cur]) mounts[cur].setSpeed(0);   // el que sale se congela y no gasta batería
+    cur = n;
+    busy = false;
+  }, dur + 30);
+}
+const step = d => { go(cur + d, d); restart(); };
+function restart() {
+  clearInterval(timer);
+  if (!reduce) timer = setInterval(() => { if (heroVisible) go(cur + 1, 1); }, 5500);
+}
+
+document.getElementById("next").onclick = () => step(1);
+document.getElementById("prev").onclick = () => step(-1);
+addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+let x0 = null;
+const hero = document.getElementById("hero");
+hero.addEventListener("pointerdown", e => { x0 = e.clientX; });
+hero.addEventListener("pointerup", e => {
+  if (x0 === null) return;
+  const dx = e.clientX - x0; x0 = null;
+  if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+});
+
+/* ==== Contacto ==== */
+document.querySelectorAll("[data-wa]").forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`;
+  a.target = "_blank"; a.rel = "noopener";
+});
+
+/* Foto del contacto: se precarga para que el botón responda al instante */
+let photoB64 = "";
+const fold = s => { let o = s.slice(0, 75); for (let i = 75; i < s.length; i += 74) o += "\r\n " + s.slice(i, i + 74); return o; };
+try {
+  fetch("img/avatar.jpg").then(r => (r.ok ? r.blob() : null)).then(b => {
+    if (!b) return;
+    const fr = new FileReader();
+    fr.onload = () => { photoB64 = String(fr.result).split(",")[1] || ""; };
+    fr.readAsDataURL(b);
+  }).catch(() => {});
+} catch (e) {}
+
+const saveContact = () => {
+  const vcf = [
+    "BEGIN:VCARD", "VERSION:3.0",
+    `FN:${NOMBRE}`, "N:Delaire;Josue;;;",
+    `TITLE:${TITULO}`,
+    `TEL;TYPE=CELL,VOICE:${TELEFONO}`,
+    ...(photoB64 ? [fold("PHOTO;ENCODING=b;TYPE=JPEG:" + photoB64)] : []),
+    "END:VCARD"
+  ].join("\r\n");
+  const url = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = "Josue-Delaire.vcf";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+};
+
+document.querySelectorAll("[data-save]").forEach(b => { b.onclick = saveContact; });
+
+/* ==== Reproductor de audio ==== */
+const au = document.getElementById("au"), player = document.getElementById("player"), playBtn = document.getElementById("play");
+const seek = document.getElementById("seek"), curT = document.getElementById("cur"), durT = document.getElementById("dur");
+const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>';
+const bars = player.querySelector(".bars");
+for (let i = 0; i < 30; i++) {
+  const b = document.createElement("i");
+  b.style.cssText = `--h:${(28 + Math.random() * 72).toFixed(0)}%;--d:${(-Math.random()).toFixed(2)}s`;
+  bars.appendChild(b);
+}
+playBtn.innerHTML = ICON_PLAY;
+const mmss = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "--:--";
+const sub = player.querySelector(".pl-sub");
+const failAudio = () => {
+  sub.textContent = "Audio no disponible por ahora";
+  durT.textContent = "--:--";
+  player.classList.remove("on");
+  playBtn.innerHTML = ICON_PLAY;
+  console.error("No se pudo cargar el audio:", au.currentSrc || au.src);
+};
+au.addEventListener("error", failAudio);
+playBtn.onclick = () => {
+  if (au.paused) { const p = au.play(); if (p && p.catch) p.catch(failAudio); }
+  else au.pause();
+};
+au.addEventListener("play", () => { player.classList.add("on"); playBtn.innerHTML = ICON_PAUSE; playBtn.setAttribute("aria-label", "Pausar"); });
+["pause", "ended"].forEach(ev => au.addEventListener(ev, () => { player.classList.remove("on"); playBtn.innerHTML = ICON_PLAY; playBtn.setAttribute("aria-label", "Reproducir"); }));
+au.addEventListener("loadedmetadata", () => { durT.textContent = mmss(au.duration); });
+au.addEventListener("timeupdate", () => {
+  curT.textContent = mmss(au.currentTime);
+  if (au.duration) seek.value = Math.round(au.currentTime / au.duration * 1000);
+});
+seek.addEventListener("input", () => { if (au.duration) au.currentTime = seek.value / 1000 * au.duration; });
+
+/* ==== Pausar el slider si no se ve + aparición al hacer scroll ==== */
+document.documentElement.classList.add("js");
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(e => { heroVisible = e[0].isIntersecting; }, { threshold: 0.2 }).observe(hero);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
+}
+
+/* ==== Contadores y escalonado (solo secciones de abajo) ==== */
+document.querySelectorAll(".grid, .steps").forEach(g => [...g.children].forEach((c, i) => c.style.setProperty("--i", i)));
+const withCommas = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+function countUp(el) {
+  const end = +el.dataset.count, pre = el.dataset.prefix || "", dur = +el.dataset.dur || 1400, t0 = performance.now();
+  (function tick(t) {
+    const p = Math.min(1, (t - t0) / dur), e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+    el.textContent = pre + withCommas(Math.round(end * e));
+    if (p < 1) requestAnimationFrame(tick);
+    else { const c = el.closest(".price-card"); if (c) c.classList.add("done"); }
+  })(t0);
+}
+if (!reduce && "IntersectionObserver" in window) {
+  const counters = document.querySelectorAll("[data-count]");
+  counters.forEach(el => { el.textContent = (el.dataset.prefix || "") + "0"; });
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); }
+  }), { threshold: 0.6 });
+  counters.forEach(el => co.observe(el));
+}
+
+/* ==== Parallax suave de las fotos ==== */
+const phImgs = [...document.querySelectorAll(".ph img")];
+if (!reduce && phImgs.length) {
+  let queued = false;
+  const upd = () => {
+    queued = false;
+    const vh = innerHeight;
+    phImgs.forEach(im => {
+      const r = im.parentNode.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      im.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -0.05).toFixed(1) + "px");
+    });
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+  upd();
+}
+
+paint(0);
+restart();
+if (!reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => textIn(deck.children[0], 150));
