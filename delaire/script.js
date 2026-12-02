@@ -142,6 +142,13 @@ hero.addEventListener("pointerup", e => {
   if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
 });
 
+/* El texto de abajo siempre queda por encima del pie, sin importar su altura */
+const footEl = document.querySelector("footer");
+const fitFoot = () => document.documentElement.style.setProperty("--foot", footEl.offsetHeight + "px");
+fitFoot();
+addEventListener("resize", fitFoot);
+if (document.fonts) document.fonts.ready.then(fitFoot);
+
 /* ==== Contacto ==== */
 document.querySelectorAll("[data-wa]").forEach(a => {
   a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE)}`;
