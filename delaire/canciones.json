@@ -1,0 +1,7 @@
+{
+  "_ayuda": "Para agregar una canción: 1) sube el archivo MP3 a la carpeta audio. 2) Copia un bloque { ... } de la lista 'canciones', pégalo al final (con una coma después del bloque anterior) y cambia titulo y archivo. El orden de la lista es el orden en que suenan. 'genero' es opcional (ej. Balada, Trova, Cumbia, Salsa). Usa nombres de archivo en minúsculas, sin espacios ni acentos (ej. mi-cancion.mp3): GitHub distingue mayúsculas de minúsculas. Cuida las comas: la última canción no lleva coma al final.",
+  "_ejemplo": { "titulo": "Nombre de tu canción", "archivo": "audio/nombre-de-tu-cancion.mp3", "genero": "Balada" },
+  "canciones": [
+    { "titulo": "Casi perfecto", "archivo": "audio/casi-perfecto.mp3" }
+  ]
+}

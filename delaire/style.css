@@ -239,3 +239,21 @@ footer .cta svg{width:15px;height:15px;vertical-align:-2px;margin-right:8px}
 .promo-btn{animation:nudge 2.6s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.nfc-card,.nfc-card::after,.promo-btn{animation:none}.nfc-card path{animation:none;opacity:1}}
+
+/* ---------- Lista de canciones ---------- */
+.tracks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.tracks[hidden]{display:none}
+.track{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:#1a1613;color:#f4ede4;cursor:pointer;font:500 15px/1.2 "DM Sans",system-ui,sans-serif;text-align:left;transition:border-color .3s,background .3s}
+.track .tn{flex:none;width:22px;font:400 20px/1 Anton,Impact,sans-serif;color:#E39A3B;opacity:.8}
+.track .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track .tg{flex:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.track .eq{flex:none;display:flex;align-items:flex-end;gap:2px;width:16px;height:16px;opacity:0;transition:opacity .3s}
+.track .eq i{flex:1;height:100%;background:#F6C453;border-radius:1px;transform-origin:bottom;transform:scaleY(.3)}
+.track.cur{border-color:rgba(246,196,83,.6);background:#221a12}
+.track.cur .tn{color:#F6C453;opacity:1}
+.track.cur .eq{opacity:1}
+.player.on + .tracks .track.cur .eq i{animation:eq .7s ease-in-out infinite alternate}
+.player.on + .tracks .track.cur .eq i:nth-child(2){animation-delay:.2s}
+.player.on + .tracks .track.cur .eq i:nth-child(3){animation-delay:.4s}
+.track:focus-visible{outline:3px solid #F6C453;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.player.on + .tracks .track.cur .eq i{animation:none}}

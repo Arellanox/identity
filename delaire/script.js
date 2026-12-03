@@ -213,6 +213,7 @@ const failAudio = () => {
 };
 au.addEventListener("error", failAudio);
 playBtn.onclick = () => {
+  if (!au.getAttribute("src")) return;
   if (au.paused) { const p = au.play(); if (p && p.catch) p.catch(failAudio); }
   else au.pause();
 };
@@ -224,6 +225,45 @@ au.addEventListener("timeupdate", () => {
   if (au.duration) seek.value = Math.round(au.currentTime / au.duration * 1000);
 });
 seek.addEventListener("input", () => { if (au.duration) au.currentTime = seek.value / 1000 * au.duration; });
+
+/* ==== Lista de canciones (se lee de canciones.json) ==== */
+const DEFAULT_TRACKS = [{ titulo: "Casi perfecto", archivo: "audio/casi-perfecto.mp3" }];
+const plTitle = document.getElementById("plTitle"), trackList = document.getElementById("tracks");
+let tracks = [], ti = 0;
+function loadTrack(i, play) {
+  ti = i;
+  const t = tracks[i];
+  plTitle.textContent = t.titulo;
+  sub.textContent = t.genero ? NOMBRE + " · " + t.genero : NOMBRE;
+  au.src = t.archivo;
+  seek.value = 0; curT.textContent = "0:00"; durT.textContent = "--:--";
+  [...trackList.children].forEach((li, k) => li.querySelector("button").classList.toggle("cur", k === i));
+  if (play) { const p = au.play(); if (p && p.catch) p.catch(failAudio); }
+}
+function setupTracks(list) {
+  tracks = list.filter(t => t && t.titulo && t.archivo);
+  if (!tracks.length) tracks = DEFAULT_TRACKS;
+  trackList.innerHTML = "";
+  tracks.forEach((t, i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "track";
+    b.innerHTML = '<span class="tn"></span><span class="tt"></span><span class="tg"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+    b.querySelector(".tn").textContent = String(i + 1);
+    b.querySelector(".tt").textContent = t.titulo;
+    b.querySelector(".tg").textContent = t.genero || "";
+    b.onclick = () => { if (i === ti && au.getAttribute("src")) playBtn.onclick(); else loadTrack(i, true); };
+    li.appendChild(b);
+    trackList.appendChild(li);
+  });
+  trackList.hidden = tracks.length < 2;      // con una sola canción no hace falta la lista
+  loadTrack(0, false);
+}
+au.addEventListener("ended", () => { if (tracks.length > 1) loadTrack((ti + 1) % tracks.length, true); });
+try {
+  fetch("canciones.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => setupTracks(d.canciones || []))
+    .catch(e => { console.warn("No se pudo leer canciones.json, uso la canción por defecto:", e); setupTracks(DEFAULT_TRACKS); });
+} catch (e) { setupTracks(DEFAULT_TRACKS); }
 
 /* ==== Pausar el slider si no se ve + aparición al hacer scroll ==== */
 document.documentElement.classList.add("js");

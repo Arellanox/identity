@@ -53,7 +53,7 @@
       <div class="player" id="player">
         <button class="play" id="play" type="button" aria-label="Reproducir"></button>
         <div class="pl-body">
-          <strong>Casi perfecto</strong>
+          <strong id="plTitle">Casi perfecto</strong>
           <span class="pl-sub">Josue Del Aire</span>
           <div class="bars" aria-hidden="true"></div>
           <div class="pl-row">
@@ -62,8 +62,9 @@
             <span id="dur">--:--</span>
           </div>
         </div>
-        <audio id="au" preload="metadata" src="audio/casi-perfecto.mp3"></audio>
+        <audio id="au" preload="metadata"></audio>
       </div>
+      <ol class="tracks" id="tracks" hidden></ol>
     </section>
 
     <section class="rv about" id="quien-soy">
