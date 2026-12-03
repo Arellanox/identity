@@ -1,9 +1,10 @@
 /* ==== Datos de contacto ==== */
-const NOMBRE = "Josue Delaire";
+const NOMBRE = "Josue Del Aire";
 const TITULO = "Trovador, baladista y música de tríos";
 const TELEFONO = "+529932243652";            // formato internacional (México +52)
 const WHATSAPP = "529932243652";               // sin + ni espacios
 const MENSAJE = "Hola Josue, quiero agendar tu música para un evento.";
+const MENSAJE_NFC = "¡Hola, Josue! 💫 Tu tarjeta NFC me enamoró a primer toque 😍 Quiero la mía, ¿me platicas cómo la hacemos? ✨";   // mensaje del botón "Quiero mi tarjeta NFC"
 
 /* ==== Los slides: color, palabra y paleta del shader ==== */
 const S = [
@@ -42,7 +43,7 @@ S.forEach((s, n) => {
     `<div class="stage"><div class="shader"></div>` +
     `<div class="word${s.two ? " two" : ""}">${splitChars(s.w)}</div>` +
     `<div class="ring"></div><div class="ring"></div><div class="ring"></div>` +
-    `<div class="disc"><i>JD</i></div>` +
+    `<div class="disc"><i>JDA</i></div>` +
     `<p class="tag"><b>${splitWords(s.e)}</b><span class="tx">${splitWords(s.t)}</span></p></div>`;
   deck.appendChild(d);
   const b = document.createElement("b");
@@ -170,7 +171,7 @@ try {
 const saveContact = () => {
   const vcf = [
     "BEGIN:VCARD", "VERSION:3.0",
-    `FN:${NOMBRE}`, "N:Delaire;Josue;;;",
+    `FN:${NOMBRE}`, "N:Del Aire;Josue;;;",
     `TITLE:${TITULO}`,
     `TEL;TYPE=CELL,VOICE:${TELEFONO}`,
     ...(photoB64 ? [fold("PHOTO;ENCODING=b;TYPE=JPEG:" + photoB64)] : []),
@@ -178,11 +179,15 @@ const saveContact = () => {
   ].join("\r\n");
   const url = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
   const a = document.createElement("a");
-  a.href = url; a.download = "Josue-Delaire.vcf";
+  a.href = url; a.download = "Josue-Del-Aire.vcf";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 };
 
+document.querySelectorAll("[data-nfc]").forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE_NFC)}`;
+  a.target = "_blank"; a.rel = "noopener";
+});
 document.querySelectorAll("[data-save]").forEach(b => { b.onclick = saveContact; });
 
 /* ==== Reproductor de audio ==== */

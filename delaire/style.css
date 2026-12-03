@@ -108,7 +108,8 @@ footer{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;gap:10px
 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .info .cta{display:inline-block;background:#F6C453;color:#3A2400;border-color:#F6C453}
 .info .cta.ghost{background:transparent;color:#f4ede4;border-color:rgba(255,255,255,.4)}
-.copy{margin:40px 0 0;font-size:12px;opacity:.5}
+.copy{margin:40px 0 0;font-size:12px;color:rgba(244,237,228,.5);text-align:center}
+.copy a{color:#F6C453;text-underline-offset:3px}
 
 /* ---------- Aparición al hacer scroll ---------- */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.16,1,.3,1)}
@@ -215,3 +216,26 @@ footer .cta svg{width:15px;height:15px;vertical-align:-2px;margin-right:8px}
 /* estado final (debe ir al último para ganar a los estados iniciales) */
 .js .info .rv .card.in,.js .info .rv .steps li.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .info .fx-pop .card.in b,.js .info .fx-slide .date-card.next.in{animation:none}}
+
+/* ---------- Anuncio: tarjetas NFC ---------- */
+.promo{margin-top:96px}
+.promo-card{display:grid;gap:30px;align-items:center;padding:32px 24px;border-radius:28px;border:1px solid rgba(255,255,255,.1);
+  background:radial-gradient(120% 140% at 0% 0%,rgba(224,112,143,.24),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(246,196,83,.2),transparent 55%),#161210}
+@media (min-width:700px){.promo-card{grid-template-columns:auto 1fr;gap:48px;padding:44px}}
+.nfc-demo{display:grid;place-items:center;perspective:700px}
+.nfc-card{position:relative;overflow:hidden;width:min(250px,68vw);aspect-ratio:1.586;border-radius:16px;color:#F6C453;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#222228,#050506 70%);border:1px solid rgba(255,255,255,.14);box-shadow:0 26px 50px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);
+  transform:rotate(-7deg) rotateX(8deg);animation:cardfloat 5s ease-in-out infinite}
+.nfc-card::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}
+@keyframes cardfloat{50%{transform:rotate(-4deg) rotateX(4deg) translateY(-8px)}}
+@keyframes sheen{0%,55%{left:-60%}100%{left:140%}}
+.nfc-card svg{width:46%;height:auto}
+.nfc-card path{opacity:.25;animation:wave 2s ease-in-out infinite}
+.nfc-card .w2{animation-delay:.25s}.nfc-card .w3{animation-delay:.5s}
+@keyframes wave{40%{opacity:1}}
+.nfc-name{position:absolute;left:14px;bottom:11px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,237,228,.55)}
+.info .promo-text h2{margin-bottom:12px}
+.promo-text p:not(.eyebrow){margin:0 0 24px;line-height:1.6;color:rgba(244,237,228,.8)}
+.promo-btn{animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.nfc-card,.nfc-card::after,.promo-btn{animation:none}.nfc-card path{animation:none;opacity:1}}
