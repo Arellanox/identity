@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Josue Delaire — Trovador, baladista y música de tríos</title>
-<meta name="description" content="Josue Delaire: trovador, baladista y música de tríos en Villahermosa y alrededores. Agenda tu serenata o evento por WhatsApp.">
+<title>Josue Del Aire — Trovador, baladista y música de tríos</title>
+<meta name="description" content="Josue Del Aire: trovador, baladista y música de tríos en Villahermosa y alrededores. Agenda tu serenata o evento por WhatsApp.">
 <meta name="theme-color" content="#B5651D">
 <!-- Cambia TUUSUARIO y TU-REPO por tu usuario y repositorio de GitHub Pages (WhatsApp necesita la dirección completa) -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Josue Delaire — Trovador, baladista y música de tríos">
+<meta property="og:title" content="Josue Del Aire — Trovador, baladista y música de tríos">
 <meta property="og:description" content="Serenatas, eventos y fiestas en Villahermosa y alrededores. Agenda por WhatsApp.">
-<meta property="og:image" content="https://TUUSUARIO.github.io/TU-REPO/img/og.jpg">
+<meta property="og:image" content="https://arellanox.github.io/identity/delaire/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
 <!-- ============ PORTADA (slider) ============ -->
 <div class="hero" id="hero">
   <header>
-    <strong>Josue Delaire</strong>
+    <strong>Josue Del Aire</strong>
     <span id="count">01 / 06</span>
   </header>
   <div class="dots" id="dots" aria-hidden="true"></div>
@@ -37,7 +37,7 @@
   </button>
 
   <footer>
-    <a class="cta" data-wa href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span class="t-full">Agendar por WhatsApp</span><span class="t-short">Agendar</span></a>
+    <a class="cta" data-wa href="https://wa.me/529932243652?text=Hola%20Josue%2C%20quiero%20agendar%20tu%20m%C3%BAsica%20para%20un%20evento." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.9 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg><span class="t-full">Agendar por WhatsApp</span><span class="t-short">Agendar</span></a>
     <button class="cta ghost" data-save type="button">Guardar contacto</button>
     <a class="more" href="#escucha">Escúchame · Ocasiones · Cómo contratar ↓</a>
   </footer>
@@ -53,8 +53,8 @@
       <div class="player" id="player">
         <button class="play" id="play" type="button" aria-label="Reproducir"></button>
         <div class="pl-body">
-          <strong>Casi perfecto</strong>
-          <span class="pl-sub">Josue Delaire</span>
+          <strong id="plTitle">Casi perfecto</strong>
+          <span class="pl-sub">Josue Del Aire</span>
           <div class="bars" aria-hidden="true"></div>
           <div class="pl-row">
             <span id="cur">0:00</span>
@@ -62,29 +62,30 @@
             <span id="dur">--:--</span>
           </div>
         </div>
-        <audio id="au" preload="metadata" src="audio/casi-perfecto.mp3"></audio>
+        <audio id="au" preload="metadata"></audio>
       </div>
+      <ol class="tracks" id="tracks" hidden></ol>
     </section>
 
     <section class="rv about" id="quien-soy">
       <p class="eyebrow">Quién soy</p>
-      <h2>Josue Delaire</h2>
+      <h2>Josue Del Aire</h2>
       <div class="about-grid">
         <figure class="ph ph-main">
-          <img src="img/josue-hija.jpg" width="880" height="1100" loading="lazy" alt="Josue Delaire tocando la guitarra en vivo, con su hija pequeña sentada a sus pies">
+          <img src="img/josue-hija.jpg" width="880" height="1100" loading="lazy" alt="Josue Del Aire tocando la guitarra en vivo, con su hija pequeña sentada a sus pies">
           <span class="chip">En vivo</span>
         </figure>
         <div class="about-text">
           <p>Trovador, baladista y música de tríos. Toco en vivo en Villahermosa y alrededores: serenatas, eventos y fiestas, con el repertorio que tú elijas.</p>
           <!-- Agrega aquí una o dos líneas tuyas: desde cuándo tocas, qué te gusta cantar... -->
           <figure class="ph ph-wide">
-            <img src="img/josue-escenario.jpg" width="1275" height="900" loading="lazy" alt="Josue Delaire cantando con su guitarra en un escenario iluminado de verde">
+            <img src="img/josue-escenario.jpg" width="1275" height="900" loading="lazy" alt="Josue Del Aire cantando con su guitarra en un escenario iluminado de verde">
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="rv">
+    <section class="rv fx-flip">
       <p class="eyebrow">Para tu momento</p>
       <h2>Ocasiones</h2>
       <div class="grid">
@@ -97,7 +98,7 @@
       </div>
     </section>
 
-    <section class="rv fmt">
+    <section class="rv fmt fx-pop">
       <p class="eyebrow">Tú eliges</p>
       <h2>Formatos</h2>
       <div class="grid">
@@ -105,6 +106,14 @@
         <article class="card" style="--a:#E0708F"><b data-count="2" data-dur="1100">2</b><h3>Dúo</h3><p>Más cuerpo y armonía para cenas y celebraciones.</p></article>
         <article class="card" style="--a:#59B4C0"><b data-count="3" data-dur="1300">3</b><h3>Trío</h3><p>Voces y armonías al estilo de los tríos de siempre.</p></article>
       </div>
+    </section>
+
+    <section class="rv dates fx-slide" id="fechas" hidden>
+      <p class="eyebrow">Fechas especiales</p>
+      <h2>Aparta con tiempo</h2>
+      <p class="lead" id="fechas-leyenda"></p>
+      <div class="grid" id="fechas-grid"></div>
+      <p class="dates-close" id="fechas-cierre"></p>
     </section>
 
     <section class="rv price">
@@ -144,16 +153,36 @@
     <section class="rv final">
       <h2>¿Agendamos tu fecha?</h2>
       <div class="acts">
-        <a class="cta" data-wa href="#">Agendar por WhatsApp</a>
+        <a class="cta" data-wa href="https://wa.me/529932243652?text=Hola%20Josue%2C%20quiero%20agendar%20tu%20m%C3%BAsica%20para%20un%20evento." target="_blank" rel="noopener">Agendar por WhatsApp</a>
         <button class="cta ghost" data-save type="button">Guardar contacto</button>
+        <button class="cta ghost" data-share type="button">Compartir mi tarjeta</button>
       </div>
-      <p class="copy">© Josue Delaire</p>
     </section>
+
+    <section class="rv promo" id="tu-tarjeta">
+      <div class="promo-card">
+        <div class="nfc-demo" aria-hidden="true">
+          <div class="nfc-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path class="w1" d="M8.5 8.5c1.9 2.2 1.9 4.8 0 7"/><path class="w2" d="M12 6c3.2 3.6 3.2 8.4 0 12"/><path class="w3" d="M15.5 3.5c4.5 5 4.5 12 0 17"/></svg>
+            <span class="nfc-name">Tu nombre aquí</span>
+          </div>
+        </div>
+        <div class="promo-text">
+          <p class="eyebrow">Tu turno</p>
+          <h2>¿Te gustó esta tarjeta?</h2>
+          <p>Tú también puedes tener la tuya: una tarjeta NFC que se toca, se abre y te presenta como nunca.</p>
+          <a class="cta promo-btn" data-nfc href="https://wa.me/529932243652?text=%C2%A1Hola%2C%20Josue!%20%F0%9F%92%AB%20Tu%20tarjeta%20NFC%20me%20enamor%C3%B3%20a%20primer%20toque%20%F0%9F%98%8D%20Quiero%20la%20m%C3%ADa%2C%20%C2%BFme%20platicas%20c%C3%B3mo%20la%20hacemos%3F%20%E2%9C%A8" target="_blank" rel="noopener">¡Quiero mi tarjeta NFC!</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="copy">© Josue Del Aire · <a data-nfc href="https://wa.me/529932243652?text=%C2%A1Hola%2C%20Josue!%20%F0%9F%92%AB%20Tu%20tarjeta%20NFC%20me%20enamor%C3%B3%20a%20primer%20toque%20%F0%9F%98%8D%20Quiero%20la%20m%C3%ADa%2C%20%C2%BFme%20platicas%20c%C3%B3mo%20la%20hacemos%3F%20%E2%9C%A8" target="_blank" rel="noopener">¿Quieres una tarjeta como esta?</a></p>
 
   </div>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="grain"></div>
-<script src="script.js"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

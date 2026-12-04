@@ -77,7 +77,7 @@ footer{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;gap:10px
 .more{width:100%;text-align:center;color:inherit;text-decoration:none;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.85;margin-top:4px;padding:6px 0}
 
 /* ---------- Información para contratar ---------- */
-.info{position:relative;z-index:1;background:#110e0c;color:#f4ede4;padding:84px 22px calc(48px + env(safe-area-inset-bottom,0px))}
+.info{position:relative;z-index:1;overflow-x:clip;background:#110e0c;color:#f4ede4;padding:150px 22px calc(48px + env(safe-area-inset-bottom,0px))}
 .wrap{max-width:60rem;margin:0 auto}
 .info section{margin-bottom:88px}
 .eyebrow{margin:0 0 10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:#E39A3B}
@@ -108,7 +108,8 @@ footer{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;gap:10px
 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .info .cta{display:inline-block;background:#F6C453;color:#3A2400;border-color:#F6C453}
 .info .cta.ghost{background:transparent;color:#f4ede4;border-color:rgba(255,255,255,.4)}
-.copy{margin:40px 0 0;font-size:12px;opacity:.5}
+.copy{margin:40px 0 0;font-size:12px;color:rgba(244,237,228,.5);text-align:center}
+.copy a{color:#F6C453;text-underline-offset:3px}
 
 /* ---------- Aparición al hacer scroll ---------- */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.16,1,.3,1)}
@@ -133,9 +134,7 @@ footer{position:absolute;z-index:6;left:0;right:0;bottom:0;display:flex;gap:10px
 .price-card::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-20deg);opacity:0;pointer-events:none}
 .price-card.done::after{animation:shine 1.3s ease-out}
 @keyframes shine{from{left:-60%;opacity:1}to{left:130%;opacity:1}}
-.js .rv .card,.js .rv .steps li{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * 90ms)}
-.js .rv.in .card,.js .rv.in .steps li{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .rv .card,.js .rv .steps li{opacity:1;transform:none;transition:none}.price-card.done::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.js .info .rv .card,.js .info .rv .steps li{opacity:1;transform:none;transition:none;animation:none}.price-card.done::after{animation:none}}
 
 /* ---------- Quién soy (fotos) ---------- */
 .about-grid{display:grid;gap:22px;align-items:start}
@@ -170,3 +169,91 @@ footer .cta svg{width:15px;height:15px;vertical-align:-2px;margin-right:8px}
   :root{--d:min(42vw,28vh,300px)}
   .disc,.ring{top:57%}
 }
+
+/* ---------- Fechas especiales ---------- */
+.lead{margin:-8px 0 24px;max-width:36rem;font-size:16px;line-height:1.6;color:rgba(244,237,228,.75)}
+#fechas-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.date-card{position:relative}
+.date-card .n{font:400 clamp(46px,11vw,62px)/1 Anton,Impact,sans-serif;color:var(--a);font-variant-numeric:tabular-nums}
+.date-card .u{margin-left:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.date-card h3{margin:12px 0 4px}
+.date-card.next{box-shadow:0 0 0 1px var(--a),0 14px 40px -14px var(--a)}
+.badge{position:absolute;top:14px;right:14px;padding:6px 9px;border-radius:999px;background:var(--a);color:#1a1613;font:700 10px/1 "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.dates-close{margin:24px 0 0;font-size:16px;font-weight:700;color:#F6C453}
+.dates-error{margin:0;font-size:14px;color:rgba(244,237,228,.6)}
+
+/* ---------- Aviso al compartir ---------- */
+.toast{position:fixed;z-index:20;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);padding:12px 18px;border-radius:999px;background:#F6C453;color:#3A2400;font:700 13px/1 "DM Sans",sans-serif;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Borde difuminado entre la portada y el resto ---------- */
+/* 1) el fondo animado de la portada se funde en sus últimos píxeles con el color liso de la portada */
+#deck{position:absolute;inset:0;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - 96px),transparent 100%)}
+/* 2) ese color liso se disuelve poco a poco en el fondo oscuro, siguiendo el color de cada slide */
+.info::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:230px;background:var(--bg);transition:background .9s;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.8) 18%,rgba(0,0,0,.5) 42%,rgba(0,0,0,.2) 68%,rgba(0,0,0,.06) 86%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0,rgba(0,0,0,.8) 18%,rgba(0,0,0,.5) 42%,rgba(0,0,0,.2) 68%,rgba(0,0,0,.06) 86%,transparent 100%)}
+@media (prefers-reduced-motion:reduce){.info::before{transition:none}}
+
+/* ---------- Entrada individual de cada tarjeta (cada una cuando aparece en pantalla) ---------- */
+.js .info .card,.js .info .steps li{opacity:0;transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1)}
+.js .info .steps li{transform:translateY(22px)}
+/* Ocasiones: se voltean hacia abajo como cartas de baraja */
+.js .info .fx-flip .card{transform:perspective(800px) rotateX(-80deg) rotate(var(--r,0deg)) translateY(-14px);transform-origin:50% 0;transition:opacity .5s,transform 1s cubic-bezier(.34,1.56,.64,1)}
+.fx-flip .card:nth-child(odd){--r:-4deg}
+.fx-flip .card:nth-child(even){--r:4deg}
+/* Formatos: salen rebotando, y el número da un brinquito */
+.js .info .fx-pop .card{transform:scale(.3) rotate(-10deg) translateY(40px);transition:opacity .4s,transform .95s cubic-bezier(.34,1.8,.5,1)}
+.js .info .fx-pop .card:nth-child(2){transform:scale(.3) rotate(8deg) translateY(40px)}
+.fx-pop .card b{display:inline-block}
+.js .info .fx-pop .card.in b{animation:bump .8s .35s ease-out}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.4) rotate(-7deg)}100%{transform:scale(1)}}
+/* Fechas: entran de lado, una por la izquierda y otra por la derecha */
+.js .info .fx-slide .card{transform:translateX(-70px) rotate(-6deg);transition:opacity .5s,transform .95s cubic-bezier(.34,1.45,.5,1)}
+.js .info .fx-slide .card:nth-child(even){transform:translateX(70px) rotate(6deg)}
+.js .info .fx-slide .date-card.next.in{animation:glow 2.4s 1s ease-in-out 2}
+@keyframes glow{50%{box-shadow:0 0 0 1px var(--a),0 18px 55px -8px var(--a)}}
+/* estado final (debe ir al último para ganar a los estados iniciales) */
+.js .info .rv .card.in,.js .info .rv .steps li.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .info .fx-pop .card.in b,.js .info .fx-slide .date-card.next.in{animation:none}}
+
+/* ---------- Anuncio: tarjetas NFC ---------- */
+.promo{margin-top:96px}
+.promo-card{display:grid;gap:30px;align-items:center;padding:32px 24px;border-radius:28px;border:1px solid rgba(255,255,255,.1);
+  background:radial-gradient(120% 140% at 0% 0%,rgba(224,112,143,.24),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(246,196,83,.2),transparent 55%),#161210}
+@media (min-width:700px){.promo-card{grid-template-columns:auto 1fr;gap:48px;padding:44px}}
+.nfc-demo{display:grid;place-items:center;perspective:700px}
+.nfc-card{position:relative;overflow:hidden;width:min(250px,68vw);aspect-ratio:1.586;border-radius:16px;color:#F6C453;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#222228,#050506 70%);border:1px solid rgba(255,255,255,.14);box-shadow:0 26px 50px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);
+  transform:rotate(-7deg) rotateX(8deg);animation:cardfloat 5s ease-in-out infinite}
+.nfc-card::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}
+@keyframes cardfloat{50%{transform:rotate(-4deg) rotateX(4deg) translateY(-8px)}}
+@keyframes sheen{0%,55%{left:-60%}100%{left:140%}}
+.nfc-card svg{width:46%;height:auto}
+.nfc-card path{opacity:.25;animation:wave 2s ease-in-out infinite}
+.nfc-card .w2{animation-delay:.25s}.nfc-card .w3{animation-delay:.5s}
+@keyframes wave{40%{opacity:1}}
+.nfc-name{position:absolute;left:14px;bottom:11px;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:rgba(244,237,228,.55)}
+.info .promo-text h2{margin-bottom:12px}
+.promo-text p:not(.eyebrow){margin:0 0 24px;line-height:1.6;color:rgba(244,237,228,.8)}
+.promo-btn{animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.nfc-card,.nfc-card::after,.promo-btn{animation:none}.nfc-card path{animation:none;opacity:1}}
+
+/* ---------- Lista de canciones ---------- */
+.tracks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.tracks[hidden]{display:none}
+.track{width:100%;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:#1a1613;color:#f4ede4;cursor:pointer;font:500 15px/1.2 "DM Sans",system-ui,sans-serif;text-align:left;transition:border-color .3s,background .3s}
+.track .tn{flex:none;width:22px;font:400 20px/1 Anton,Impact,sans-serif;color:#E39A3B;opacity:.8}
+.track .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track .tg{flex:none;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.track .eq{flex:none;display:flex;align-items:flex-end;gap:2px;width:16px;height:16px;opacity:0;transition:opacity .3s}
+.track .eq i{flex:1;height:100%;background:#F6C453;border-radius:1px;transform-origin:bottom;transform:scaleY(.3)}
+.track.cur{border-color:rgba(246,196,83,.6);background:#221a12}
+.track.cur .tn{color:#F6C453;opacity:1}
+.track.cur .eq{opacity:1}
+.player.on + .tracks .track.cur .eq i{animation:eq .7s ease-in-out infinite alternate}
+.player.on + .tracks .track.cur .eq i:nth-child(2){animation-delay:.2s}
+.player.on + .tracks .track.cur .eq i:nth-child(3){animation-delay:.4s}
+.track:focus-visible{outline:3px solid #F6C453;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.player.on + .tracks .track.cur .eq i{animation:none}}

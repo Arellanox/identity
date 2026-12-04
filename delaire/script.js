@@ -1,9 +1,10 @@
 /* ==== Datos de contacto ==== */
-const NOMBRE = "Josue Delaire";
+const NOMBRE = "Josue Del Aire";
 const TITULO = "Trovador, baladista y música de tríos";
 const TELEFONO = "+529932243652";            // formato internacional (México +52)
 const WHATSAPP = "529932243652";               // sin + ni espacios
 const MENSAJE = "Hola Josue, quiero agendar tu música para un evento.";
+const MENSAJE_NFC = "¡Hola, Josue! 💫 Tu tarjeta NFC me enamoró a primer toque 😍 Quiero la mía, ¿me platicas cómo la hacemos? ✨";   // mensaje del botón "Quiero mi tarjeta NFC"
 
 /* ==== Los slides: color, palabra y paleta del shader ==== */
 const S = [
@@ -42,7 +43,7 @@ S.forEach((s, n) => {
     `<div class="stage"><div class="shader"></div>` +
     `<div class="word${s.two ? " two" : ""}">${splitChars(s.w)}</div>` +
     `<div class="ring"></div><div class="ring"></div><div class="ring"></div>` +
-    `<div class="disc"><i>JD</i></div>` +
+    `<div class="disc"><i>JDA</i></div>` +
     `<p class="tag"><b>${splitWords(s.e)}</b><span class="tx">${splitWords(s.t)}</span></p></div>`;
   deck.appendChild(d);
   const b = document.createElement("b");
@@ -170,7 +171,7 @@ try {
 const saveContact = () => {
   const vcf = [
     "BEGIN:VCARD", "VERSION:3.0",
-    `FN:${NOMBRE}`, "N:Delaire;Josue;;;",
+    `FN:${NOMBRE}`, "N:Del Aire;Josue;;;",
     `TITLE:${TITULO}`,
     `TEL;TYPE=CELL,VOICE:${TELEFONO}`,
     ...(photoB64 ? [fold("PHOTO;ENCODING=b;TYPE=JPEG:" + photoB64)] : []),
@@ -178,11 +179,15 @@ const saveContact = () => {
   ].join("\r\n");
   const url = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
   const a = document.createElement("a");
-  a.href = url; a.download = "Josue-Delaire.vcf";
+  a.href = url; a.download = "Josue-Del-Aire.vcf";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 };
 
+document.querySelectorAll("[data-nfc]").forEach(a => {
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MENSAJE_NFC)}`;
+  a.target = "_blank"; a.rel = "noopener";
+});
 document.querySelectorAll("[data-save]").forEach(b => { b.onclick = saveContact; });
 
 /* ==== Reproductor de audio ==== */
@@ -208,6 +213,7 @@ const failAudio = () => {
 };
 au.addEventListener("error", failAudio);
 playBtn.onclick = () => {
+  if (!au.getAttribute("src")) return;
   if (au.paused) { const p = au.play(); if (p && p.catch) p.catch(failAudio); }
   else au.pause();
 };
@@ -219,6 +225,45 @@ au.addEventListener("timeupdate", () => {
   if (au.duration) seek.value = Math.round(au.currentTime / au.duration * 1000);
 });
 seek.addEventListener("input", () => { if (au.duration) au.currentTime = seek.value / 1000 * au.duration; });
+
+/* ==== Lista de canciones (se lee de canciones.json) ==== */
+const DEFAULT_TRACKS = [{ titulo: "Casi perfecto", archivo: "audio/casi-perfecto.mp3" }];
+const plTitle = document.getElementById("plTitle"), trackList = document.getElementById("tracks");
+let tracks = [], ti = 0;
+function loadTrack(i, play) {
+  ti = i;
+  const t = tracks[i];
+  plTitle.textContent = t.titulo;
+  sub.textContent = t.genero ? NOMBRE + " · " + t.genero : NOMBRE;
+  au.src = t.archivo;
+  seek.value = 0; curT.textContent = "0:00"; durT.textContent = "--:--";
+  [...trackList.children].forEach((li, k) => li.querySelector("button").classList.toggle("cur", k === i));
+  if (play) { const p = au.play(); if (p && p.catch) p.catch(failAudio); }
+}
+function setupTracks(list) {
+  tracks = list.filter(t => t && t.titulo && t.archivo);
+  if (!tracks.length) tracks = DEFAULT_TRACKS;
+  trackList.innerHTML = "";
+  tracks.forEach((t, i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.className = "track";
+    b.innerHTML = '<span class="tn"></span><span class="tt"></span><span class="tg"></span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>';
+    b.querySelector(".tn").textContent = String(i + 1);
+    b.querySelector(".tt").textContent = t.titulo;
+    b.querySelector(".tg").textContent = t.genero || "";
+    b.onclick = () => { if (i === ti && au.getAttribute("src")) playBtn.onclick(); else loadTrack(i, true); };
+    li.appendChild(b);
+    trackList.appendChild(li);
+  });
+  trackList.hidden = tracks.length < 2;      // con una sola canción no hace falta la lista
+  loadTrack(0, false);
+}
+au.addEventListener("ended", () => { if (tracks.length > 1) loadTrack((ti + 1) % tracks.length, true); });
+try {
+  fetch("canciones.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(d => setupTracks(d.canciones || []))
+    .catch(e => { console.warn("No se pudo leer canciones.json, uso la canción por defecto:", e); setupTracks(DEFAULT_TRACKS); });
+} catch (e) { setupTracks(DEFAULT_TRACKS); }
 
 /* ==== Pausar el slider si no se ve + aparición al hacer scroll ==== */
 document.documentElement.classList.add("js");
@@ -267,6 +312,96 @@ if (!reduce && phImgs.length) {
   addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
   upd();
 }
+
+/* ==== Entrada individual de cada tarjeta ==== */
+const cardIO = ("IntersectionObserver" in window) ? new IntersectionObserver(es => {
+  let k = 0;
+  es.filter(e => e.isIntersecting)
+    .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left))
+    .forEach(e => {
+      e.target.style.transitionDelay = Math.min(k++, 5) * 90 + "ms";   // las que aparecen juntas salen en cascada
+      e.target.classList.add("in");
+      cardIO.unobserve(e.target);
+    });
+}, { threshold: 0.2, rootMargin: "0px 0px -6% 0px" }) : null;
+function watchCards(root) {
+  root.querySelectorAll(".card, .steps li").forEach(el => {
+    if (cardIO && !reduce) cardIO.observe(el); else el.classList.add("in");
+  });
+}
+watchCards(document);
+
+/* ==== Fechas especiales (se leen de fechas.json) ==== */
+const ACENTOS = ["#E39A3B", "#E0708F", "#59B4C0", "#F0612F", "#F6C453", "#C58BFF"];
+function proximaOcurrencia(f, hoy) {
+  const fechaEn = y => {
+    if (f.dia) return new Date(y, f.mes - 1, f.dia);
+    const primero = new Date(y, f.mes - 1, 1);
+    const desfase = (f.diaSemana - primero.getDay() + 7) % 7;
+    return new Date(y, f.mes - 1, 1 + desfase + (f.semana - 1) * 7);
+  };
+  let d = fechaEn(hoy.getFullYear());
+  if (d < hoy) d = fechaEn(hoy.getFullYear() + 1);
+  return d;
+}
+function proximasFechas(data, ahora) {
+  const hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+  return data.fechas
+    .map(f => { const d = proximaOcurrencia(f, hoy); return { ...f, fecha: d, dias: Math.round((d - hoy) / 864e5) }; })
+    .sort((a, b) => a.dias - b.dias)
+    .slice(0, data.maximo || 6);
+}
+const secFechas = document.getElementById("fechas");
+function pintarFechas(data) {
+  const lista = proximasFechas(data, new Date());
+  document.getElementById("fechas-leyenda").textContent = data.leyenda || "";
+  document.getElementById("fechas-cierre").textContent = data.cierre || "";
+  document.getElementById("fechas-grid").innerHTML = lista.map((f, i) => {
+    const cuando = f.fecha.toLocaleDateString("es-MX", { day: "numeric", month: "long" });
+    const num = f.dias === 0
+      ? '<span class="n">¡Hoy!</span>'
+      : `<span class="n" data-count="${f.dias}" data-dur="${Math.min(2000, 700 + f.dias * 4)}">${f.dias}</span><span class="u">${f.dias === 1 ? "día" : "días"}</span>`;
+    return `<article class="card date-card${i === 0 ? " next" : ""}" style="--a:${ACENTOS[i % ACENTOS.length]};--i:${i}">` +
+      (i === 0 ? '<span class="badge">Próxima</span>' : "") +
+      `<div>${num}</div><h3>${f.nombre}</h3><p>${cuando}${f.nota ? " · " + f.nota : ""}</p></article>`;
+  }).join("");
+  secFechas.hidden = false;
+  watchCards(secFechas);
+  if (!reduce && "IntersectionObserver" in window) {
+    const els = secFechas.querySelectorAll("[data-count]");
+    els.forEach(el => { el.textContent = "0"; });
+    const io2 = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { countUp(e.target); io2.unobserve(e.target); }
+    }), { threshold: 0.6 });
+    els.forEach(el => io2.observe(el));
+  }
+}
+fetch("fechas.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(pintarFechas).catch(err => {
+  console.warn("No se pudo leer fechas.json:", err);
+  if (typeof location !== "undefined" && location.protocol === "file:") {
+    document.getElementById("fechas-grid").innerHTML = '<p class="dates-error">Para ver las fechas, abre la tarjeta desde GitHub Pages o con un servidor local: el navegador no deja leer fechas.json al abrir el archivo directo.</p>';
+    secFechas.hidden = false;
+  }
+});
+
+/* ==== Botón de compartir ==== */
+const toast = document.getElementById("toast");
+let toastTimer;
+function avisar(msg) {
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+async function compartir() {
+  const url = location.origin + location.pathname;
+  const datos = { title: `${NOMBRE} — ${TITULO}`, text: `Mira la tarjeta de ${NOMBRE}: ${TITULO}.`, url };
+  if (navigator.share) {
+    try { await navigator.share(datos); } catch (e) { /* la persona cerró el menú */ }
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); avisar("Enlace copiado"); }
+  catch (e) { window.prompt("Copia el enlace de la tarjeta:", url); }
+}
+document.querySelectorAll("[data-share]").forEach(b => { b.onclick = compartir; });
 
 paint(0);
 restart();
