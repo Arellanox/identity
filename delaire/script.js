@@ -230,6 +230,45 @@ seek.addEventListener("input", () => { if (au.duration) au.currentTime = seek.va
 const DEFAULT_TRACKS = [{ titulo: "Casi perfecto", archivo: "audio/casi-perfecto.mp3" }];
 const plTitle = document.getElementById("plTitle"), trackList = document.getElementById("tracks");
 let tracks = [], ti = 0;
+const invite = document.getElementById("invite");
+const SHARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>';
+const slugDe = t => t.archivo.split("/").pop().replace(/\.[^.]+$/, "");   // "audio/mi-cumbia.mp3" -> "mi-cumbia"
+
+/* ==== Compartir una canción: el enlace lleva directo a esa canción ==== */
+const FRASES = [
+  t => `Mira esta canción, está buenísima 😍🎶 «${t.titulo}» — ${NOMBRE}`,
+  t => `Escucha «${t.titulo}» de ${NOMBRE} 🎸✨ Creo que te va a encantar 😉`,
+  t => `Esta canción me puso a suspirar 🥰 «${t.titulo}», de ${NOMBRE}. Dale play 👇`
+];
+async function compartirCancion(t) {
+  const base = location.origin === "null" ? location.href.split("#")[0].split("?")[0] : location.origin + location.pathname;
+  const url = `${base}?c=${encodeURIComponent(slugDe(t))}#escucha`;
+  const texto = FRASES[Math.floor(Math.random() * FRASES.length)](t);
+  if (navigator.share) {
+    try { await navigator.share({ title: `${t.titulo} — ${NOMBRE}`, text: texto, url }); } catch (e) { /* cerró el menú */ }
+    return;
+  }
+  try { await navigator.clipboard.writeText(`${texto}\n${url}`); avisar("Texto y enlace copiados"); }
+  catch (e) { window.prompt("Copia y comparte:", `${texto}\n${url}`); }
+}
+document.getElementById("plShare").onclick = () => { if (tracks[ti]) compartirCancion(tracks[ti]); };
+
+/* Si llegan por un enlace compartido (?c=nombre-del-archivo): ir directo al reproductor con esa canción */
+function abrirCompartida() {
+  const c = new URLSearchParams(location.search).get("c");
+  if (!c) return;
+  const i = tracks.findIndex(t => slugDe(t) === c);
+  if (i < 0) return;
+  loadTrack(i, false);
+  const sec = document.getElementById("escucha");
+  try { sec.scrollIntoView({ behavior: "instant", block: "start" }); } catch (e) { sec.scrollIntoView(); }
+  invite.textContent = "Toca ▶ para escuchar «" + tracks[i].titulo + "»";
+  invite.hidden = false;
+  playBtn.classList.add("invite");
+  const p = au.play();                       // en la computadora suele sonar sola; en el celular hace falta un toque
+  if (p && p.catch) p.catch(e => { if (!e || e.name !== "NotAllowedError") failAudio(); });
+}
+au.addEventListener("play", () => { invite.hidden = true; playBtn.classList.remove("invite"); });
 function loadTrack(i, play) {
   ti = i;
   const t = tracks[i];
@@ -252,15 +291,23 @@ function setupTracks(list) {
     b.querySelector(".tt").textContent = t.titulo;
     b.querySelector(".tg").textContent = t.genero || "";
     b.onclick = () => { if (i === ti && au.getAttribute("src")) playBtn.onclick(); else loadTrack(i, true); };
+    const sb = document.createElement("button");
+    sb.type = "button"; sb.className = "tshare";
+    sb.setAttribute("aria-label", "Compartir «" + t.titulo + "»");
+    sb.innerHTML = SHARE_ICON;
+    sb.onclick = () => compartirCancion(t);
+    li.className = "trow";
     li.appendChild(b);
+    li.appendChild(sb);
     trackList.appendChild(li);
   });
   trackList.hidden = tracks.length < 2;      // con una sola canción no hace falta la lista
   loadTrack(0, false);
+  abrirCompartida();
 }
 au.addEventListener("ended", () => { if (tracks.length > 1) loadTrack((ti + 1) % tracks.length, true); });
 try {
-  fetch("canciones.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  fetch("canciones.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => setupTracks(d.canciones || []))
     .catch(e => { console.warn("No se pudo leer canciones.json, uso la canción por defecto:", e); setupTracks(DEFAULT_TRACKS); });
 } catch (e) { setupTracks(DEFAULT_TRACKS); }
@@ -376,7 +423,7 @@ function pintarFechas(data) {
     els.forEach(el => io2.observe(el));
   }
 }
-fetch("fechas.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(pintarFechas).catch(err => {
+fetch("fechas.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(pintarFechas).catch(err => {
   console.warn("No se pudo leer fechas.json:", err);
   if (typeof location !== "undefined" && location.protocol === "file:") {
     document.getElementById("fechas-grid").innerHTML = '<p class="dates-error">Para ver las fechas, abre la tarjeta desde GitHub Pages o con un servidor local: el navegador no deja leer fechas.json al abrir el archivo directo.</p>';
