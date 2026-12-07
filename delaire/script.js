@@ -450,6 +450,17 @@ async function compartir() {
 }
 document.querySelectorAll("[data-share]").forEach(b => { b.onclick = compartir; });
 
+/* ==== Pista de scroll: si nadie ha bajado, la página se asoma hacia abajo (una o dos veces) ==== */
+if (!reduce && !location.hash && !new URLSearchParams(location.search).has("c")) {
+  const asomar = () => {
+    if (scrollY > 10 || !heroVisible) return;           // ya bajaron o no están viendo la portada
+    scrollBy({ top: 90, behavior: "smooth" });
+    setTimeout(() => { if (scrollY > 10 && scrollY <= 120) scrollTo({ top: 0, behavior: "smooth" }); }, 750);
+  };
+  setTimeout(asomar, 6000);
+  setTimeout(asomar, 16000);
+}
+
 paint(0);
 restart();
 if (!reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => textIn(deck.children[0], 150));

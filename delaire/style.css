@@ -272,3 +272,10 @@ footer .cta svg{width:15px;height:15px;vertical-align:-2px;margin-right:8px}
 .play.invite{animation:ping 1.4s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(246,196,83,.75)}100%{box-shadow:0 0 0 24px rgba(246,196,83,0)}}
 @media (prefers-reduced-motion:reduce){.play.invite{animation:none;box-shadow:0 0 0 6px rgba(246,196,83,.45)}}
+
+/* ---------- Pista para deslizar (portada) ---------- */
+.more{display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;letter-spacing:.1em;opacity:1;margin-top:6px;padding:8px 0}
+.more span{text-shadow:0 1px 8px rgba(0,0,0,.22)}
+.more svg{flex:none;width:18px;height:18px;animation:cue 1.5s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(-2px);opacity:.55}50%{transform:translateY(5px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.more svg{animation:none}}
