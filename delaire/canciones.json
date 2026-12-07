@@ -3,7 +3,8 @@
   "_ejemplo": { "titulo": "Nombre de tu canción", "archivo": "audio/nombre-de-tu-cancion.mp3", "genero": "Balada" },
   "canciones": [
     { "titulo": "Casi perfecto", "archivo": "audio/casi-perfecto.mp3", "genero": "Trova" },
-    { "titulo": "Emmanuel", "archivo": "audio/emmanuel.mp3", "genero": "Religiosa" }
+    { "titulo": "Emmanuel", "archivo": "audio/emmanuel.mp3", "genero": "Religiosa" },
+    { "titulo": "Al final", "archivo": "audio/al-final.mp3", "genero": "Balada" }
 
   ]
 }
